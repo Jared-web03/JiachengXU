@@ -2,68 +2,44 @@
 const profileData = {
   "papers": [
     {
-      "venue": "Manifold AI · Technical Report",
+      "venue": "NeurIPS · CCF-A",
       "status": [
-        "技术报告",
-        "Technical report"
+        "已接收 · 共同一作",
+        "Accepted · Co-first author"
       ],
-      "title": "WorldScape 3.0: Reality-Grounded Agentic World Models for Open-Ended Interaction",
-      "authors": "Jianjie Fang*, Xin Zhang*, Peizhi Tang*, Zhiheng Zheng, Zhaolu Wang, Ziyou Wang, Liangwei Qin, Lizhi Sun, Rongze Tang, Yuhao Shi, Jiacheng Xu, Xuyuan Liu, Honglin Zhang, Hongjin Chen, Haisheng Su, Chen Gao, Xinlei Chen, Wei Wu, Yong Li",
+      "title": "WorldVLN: Autoregressive World Action Model for Aerial Vision-Language Navigation",
+      "authors": "Baining Zhao*, Jiacheng Xu*, Weicheng Feng, Chen Gao, Xinlei Chen",
       "links": [
         [
           "Paper",
-          "https://arxiv.org/pdf/2612.15307v1"
+          "https://arxiv.org/abs/2605.15964"
+        ],
+        [
+          "Project",
+          "https://embodiedcity.github.io/WorldVLN/"
         ]
       ],
-      "id": "worldscape-3",
-      "image": "assets/worldscape-3.png",
+      "id": "worldvln",
+      "image": "assets/worldvln.png",
       "abstract": [
-        "WorldScape 3.0 从照片、视频或自然语言构建可执行、可编辑的白盒三维世界，将智能体场景构建、物理仿真与因果神经渲染连接到同一持续演化的状态，支持开放式交互。",
-        "WorldScape 3.0 constructs executable, editable white-box 3D worlds from photos, video, or language. It connects agentic scene construction, physical simulation, and causal neural rendering through a persistent evolving state for open-ended interaction."
+        "WorldVLN 面向室内外空中视觉语言导航，使用自回归世界模型预测由无人机运动引起的短时域潜在状态转移，并将其解码为三维航点动作。模型不需要生成完整未来视频，而是利用潜在世界动态连接观察、预测与行动。",
+        "WorldVLN addresses indoor and outdoor aerial vision-language navigation with an autoregressive world model that predicts short-horizon latent transitions caused by UAV motion and decodes them into 3D waypoint actions. Rather than generating complete future videos, it uses latent world dynamics to connect observation, prediction, and action."
       ],
       "points": [
         [
-          "实时编辑与渲染：在物理仿真运行时进行场景修改，以几何条件少步因果渲染实现超过 30 FPS 的视频生成。",
-          "Live editing and rendering: scene updates remain active during physics simulation, while geometry-conditioned, few-step causal rendering generates video at over 30 FPS."
+          "闭环建模：世界模型骨干预测 latent transition，Action Decoder 输出包含三维位移和偏航角变化的 waypoint actions；执行后将真实观测重新编码到上下文。",
+          "Closed-loop modeling: the backbone predicts latent transitions, the Action Decoder produces waypoint actions with 3D displacement and yaw changes, and new real observations are re-encoded into the context."
         ],
         [
-          "多参与者交互：通过共享仿真状态、并行视角渲染与结构化记忆，维持多个第一人称视角的一致性。",
-          "Multi-participant interaction: shared simulation state, parallel per-view rendering, and structured memory maintain coherence across first-person views."
-        ]
-      ],
-      "accepted": false
-    },
-    {
-      "venue": "arXiv · 2026",
-      "status": [
-        "预印本",
-        "Preprint"
-      ],
-      "title": "DreamPulse: Multi-Rate RGB-Event Sensing for World Action Models",
-      "authors": "Yinan Zhu*, Jianjie Fang*, Lizhi Sun*, Ziyou Wang, Jiacheng Xu, Haoyang Wang, Chen Gao, Xinlei Chen",
-      "links": [
-        [
-          "Paper",
-          "https://arxiv.org/pdf/2612.01440"
-        ]
-      ],
-      "id": "dreampulse",
-      "image": "assets/dreampulse.png",
-      "abstract": [
-        "DreamPulse 通过低频 RGB 关键帧与高频事件监督学习多速率动态，以紧凑事件残差替代密集中间图像预测，并联合生成事件与动作潜变量。部署时仅需 RGB 视觉输入，无需事件相机。",
-        "DreamPulse learns multi-rate dynamics from slow RGB keyframes and fast event supervision. Compact event residuals replace dense intermediate image prediction, with event and action latents generated jointly. Deployment requires RGB visual input without an event camera."
-      ],
-      "points": [
-        [
-          "模型设计：EventBridge 将事件残差与 RGB 特征变化对齐；PulseRollout 联合去噪事件和动作潜变量。",
-          "Architecture: EventBridge aligns event residuals with RGB feature changes; PulseRollout jointly denoises event and action latents."
+          "训练方案：先进行导航动态对齐和动作解码器监督训练，再使用 Action-aware GRPO 在线 rollout 优化。",
+          "Training: supervised alignment of navigation dynamics and action decoding, followed by online-rollout optimization with Action-aware GRPO."
         ],
         [
-          "评测：在 LIBERO-Plus 上总体成功率为 79.6%，光照变化条件下为 84.6%；与 DreamZero 的同动作时域对比显示训练与推理成本降低。",
-          "Evaluation: 79.6% overall success and 84.6% under lighting changes on LIBERO-Plus; comparisons with DreamZero at the same action horizon show lower training and inference costs."
+          "个人贡献：主要负责模型骨干、动作解码器、自回归交互流程及训练推理调试，并参与强化学习框架和训练优化。",
+          "My contribution: backbone and action-decoder design, autoregressive interaction, training/inference debugging, and contributions to the reinforcement-learning framework and optimization."
         ]
       ],
-      "accepted": false
+      "accepted": true
     },
     {
       "venue": "CVPR",
@@ -106,46 +82,6 @@ const profileData = {
       "accepted": false
     },
     {
-      "venue": "NeurIPS · CCF-A",
-      "status": [
-        "已接收 · 共同一作",
-        "Accepted · Co-first author"
-      ],
-      "title": "WorldVLN: Autoregressive World Action Model for Aerial Vision-Language Navigation",
-      "authors": "Baining Zhao*, Jiacheng Xu*, Weicheng Feng, Chen Gao, Xinlei Chen",
-      "links": [
-        [
-          "Paper",
-          "https://arxiv.org/abs/2605.15964"
-        ],
-        [
-          "Project",
-          "https://embodiedcity.github.io/WorldVLN/"
-        ]
-      ],
-      "id": "worldvln",
-      "image": "assets/worldvln.png",
-      "abstract": [
-        "WorldVLN 面向室内外空中视觉语言导航，使用自回归世界模型预测由无人机运动引起的短时域潜在状态转移，并将其解码为三维航点动作。模型不需要生成完整未来视频，而是利用潜在世界动态连接观察、预测与行动。",
-        "WorldVLN addresses indoor and outdoor aerial vision-language navigation with an autoregressive world model that predicts short-horizon latent transitions caused by UAV motion and decodes them into 3D waypoint actions. Rather than generating complete future videos, it uses latent world dynamics to connect observation, prediction, and action."
-      ],
-      "points": [
-        [
-          "闭环建模：世界模型骨干预测 latent transition，Action Decoder 输出包含三维位移和偏航角变化的 waypoint actions；执行后将真实观测重新编码到上下文。",
-          "Closed-loop modeling: the backbone predicts latent transitions, the Action Decoder produces waypoint actions with 3D displacement and yaw changes, and new real observations are re-encoded into the context."
-        ],
-        [
-          "训练方案：先进行导航动态对齐和动作解码器监督训练，再使用 Action-aware GRPO 在线 rollout 优化。",
-          "Training: supervised alignment of navigation dynamics and action decoding, followed by online-rollout optimization with Action-aware GRPO."
-        ],
-        [
-          "个人贡献：主要负责模型骨干、动作解码器、自回归交互流程及训练推理调试，并参与强化学习框架和训练优化。",
-          "My contribution: backbone and action-decoder design, autoregressive interaction, training/inference debugging, and contributions to the reinforcement-learning framework and optimization."
-        ]
-      ],
-      "accepted": true
-    },
-    {
       "venue": "iScience · Q1",
       "status": [
         "已接收 · 第一作者",
@@ -180,6 +116,70 @@ const profileData = {
         ]
       ],
       "accepted": true
+    },
+    {
+      "venue": "Manifold AI · Technical Report",
+      "status": [
+        "技术报告",
+        "Technical report"
+      ],
+      "title": "WorldScape 3.0: Reality-Grounded Agentic World Models for Open-Ended Interaction",
+      "authors": "Jianjie Fang*, Xin Zhang*, Peizhi Tang*, Zhiheng Zheng, Zhaolu Wang, Ziyou Wang, Liangwei Qin, Lizhi Sun, Rongze Tang, Yuhao Shi, Jiacheng Xu, Xuyuan Liu, Honglin Zhang, Hongjin Chen, Haisheng Su, Chen Gao, Xinlei Chen, Wei Wu, Yong Li",
+      "links": [
+        [
+          "Paper",
+          "https://arxiv.org/pdf/2612.15307v1"
+        ]
+      ],
+      "id": "worldscape-3",
+      "image": "assets/worldscape-3.png",
+      "abstract": [
+        "WorldScape 3.0 从照片、视频或自然语言构建可执行、可编辑的白盒三维世界，将智能体场景构建、物理仿真与因果神经渲染连接到同一持续演化的状态，支持开放式交互。",
+        "WorldScape 3.0 constructs executable, editable white-box 3D worlds from photos, video, or language. It connects agentic scene construction, physical simulation, and causal neural rendering through a persistent evolving state for open-ended interaction."
+      ],
+      "points": [
+        [
+          "实时编辑与渲染：在物理仿真运行时进行场景修改，以几何条件少步因果渲染实现超过 30 FPS 的视频生成。",
+          "Live editing and rendering: scene updates remain active during physics simulation, while geometry-conditioned, few-step causal rendering generates video at over 30 FPS."
+        ],
+        [
+          "多参与者交互：通过共享仿真状态、并行视角渲染与结构化记忆，维持多个第一人称视角的一致性。",
+          "Multi-participant interaction: shared simulation state, parallel per-view rendering, and structured memory maintain coherence across first-person views."
+        ]
+      ],
+      "accepted": false
+    },
+    {
+      "venue": "RSS",
+      "status": [
+        "在投",
+        "Submitted"
+      ],
+      "title": "DreamPulse: Multi-Rate RGB-Event Sensing for World Action Models",
+      "authors": "Yinan Zhu*, Jianjie Fang*, Lizhi Sun*, Ziyou Wang, Jiacheng Xu, Haoyang Wang, Chen Gao, Xinlei Chen",
+      "links": [
+        [
+          "Paper",
+          "https://arxiv.org/pdf/2612.01440"
+        ]
+      ],
+      "id": "dreampulse",
+      "image": "assets/dreampulse.png",
+      "abstract": [
+        "DreamPulse 通过低频 RGB 关键帧与高频事件监督学习多速率动态，以紧凑事件残差替代密集中间图像预测，并联合生成事件与动作潜变量。部署时仅需 RGB 视觉输入，无需事件相机。",
+        "DreamPulse learns multi-rate dynamics from slow RGB keyframes and fast event supervision. Compact event residuals replace dense intermediate image prediction, with event and action latents generated jointly. Deployment requires RGB visual input without an event camera."
+      ],
+      "points": [
+        [
+          "模型设计：EventBridge 将事件残差与 RGB 特征变化对齐；PulseRollout 联合去噪事件和动作潜变量。",
+          "Architecture: EventBridge aligns event residuals with RGB feature changes; PulseRollout jointly denoises event and action latents."
+        ],
+        [
+          "评测：在 LIBERO-Plus 上总体成功率为 79.6%，光照变化条件下为 84.6%；与 DreamZero 的同动作时域对比显示训练与推理成本降低。",
+          "Evaluation: 79.6% overall success and 84.6% under lighting changes on LIBERO-Plus; comparisons with DreamZero at the same action horizon show lower training and inference costs."
+        ]
+      ],
+      "accepted": false
     },
     {
       "venue": "AAAI 2027",
@@ -247,6 +247,10 @@ const profileData = {
         [
           "Paper",
           "https://arxiv.org/pdf/2612.03472v3"
+        ],
+        [
+          "Project",
+          "https://embodiedcity.github.io/WAP/"
         ]
       ],
       "id": "world-as-prompt",
@@ -295,7 +299,7 @@ const profileData = {
       "authors": "Baining Zhao, Shurui Peng, Yan Wang, Zhaolu Wang, Xin Zhang, Jiacheng Xu, Weicheng Feng, Ziyou Wang, Jianjie Fang, Weichen Zhang, Wei Wu, Chen Gao, Xinlei Chen, Yong Li",
       "links": [],
       "id": "reason-wam",
-      "image": null,
+      "image": "assets/reason-wam.png",
       "abstract": [
         "Reason-WAM 关注城市空中目标导航中的视觉语言推理，研究如何将视觉语言推理与世界动作模型结合，以支持具身导航决策。",
         "Reason-WAM studies vision-language reasoning for urban aerial goal navigation and its integration with world action models to support embodied navigation decisions."
