@@ -2,6 +2,70 @@
 const profileData = {
   "papers": [
     {
+      "venue": "Manifold AI · Technical Report",
+      "status": [
+        "技术报告",
+        "Technical report"
+      ],
+      "title": "WorldScape 3.0: Reality-Grounded Agentic World Models for Open-Ended Interaction",
+      "authors": "Jianjie Fang*, Xin Zhang*, Peizhi Tang*, Zhiheng Zheng, Zhaolu Wang, Ziyou Wang, Liangwei Qin, Lizhi Sun, Rongze Tang, Yuhao Shi, Jiacheng Xu, Xuyuan Liu, Honglin Zhang, Hongjin Chen, Haisheng Su, Chen Gao, Xinlei Chen, Wei Wu, Yong Li",
+      "links": [
+        [
+          "Paper",
+          "https://arxiv.org/pdf/2612.15307v1"
+        ]
+      ],
+      "id": "worldscape-3",
+      "image": "assets/worldscape-3.png",
+      "abstract": [
+        "WorldScape 3.0 从照片、视频或自然语言构建可执行、可编辑的白盒三维世界，将智能体场景构建、物理仿真与因果神经渲染连接到同一持续演化的状态，支持开放式交互。",
+        "WorldScape 3.0 constructs executable, editable white-box 3D worlds from photos, video, or language. It connects agentic scene construction, physical simulation, and causal neural rendering through a persistent evolving state for open-ended interaction."
+      ],
+      "points": [
+        [
+          "实时编辑与渲染：在物理仿真运行时进行场景修改，以几何条件少步因果渲染实现超过 30 FPS 的视频生成。",
+          "Live editing and rendering: scene updates remain active during physics simulation, while geometry-conditioned, few-step causal rendering generates video at over 30 FPS."
+        ],
+        [
+          "多参与者交互：通过共享仿真状态、并行视角渲染与结构化记忆，维持多个第一人称视角的一致性。",
+          "Multi-participant interaction: shared simulation state, parallel per-view rendering, and structured memory maintain coherence across first-person views."
+        ]
+      ],
+      "accepted": false
+    },
+    {
+      "venue": "arXiv · 2026",
+      "status": [
+        "预印本",
+        "Preprint"
+      ],
+      "title": "DreamPulse: Multi-Rate RGB-Event Sensing for World Action Models",
+      "authors": "Yinan Zhu*, Jianjie Fang*, Lizhi Sun*, Ziyou Wang, Jiacheng Xu, Haoyang Wang, Chen Gao, Xinlei Chen",
+      "links": [
+        [
+          "Paper",
+          "https://arxiv.org/pdf/2612.01440"
+        ]
+      ],
+      "id": "dreampulse",
+      "image": "assets/dreampulse.png",
+      "abstract": [
+        "DreamPulse 通过低频 RGB 关键帧与高频事件监督学习多速率动态，以紧凑事件残差替代密集中间图像预测，并联合生成事件与动作潜变量。部署时仅需 RGB 视觉输入，无需事件相机。",
+        "DreamPulse learns multi-rate dynamics from slow RGB keyframes and fast event supervision. Compact event residuals replace dense intermediate image prediction, with event and action latents generated jointly. Deployment requires RGB visual input without an event camera."
+      ],
+      "points": [
+        [
+          "模型设计：EventBridge 将事件残差与 RGB 特征变化对齐；PulseRollout 联合去噪事件和动作潜变量。",
+          "Architecture: EventBridge aligns event residuals with RGB feature changes; PulseRollout jointly denoises event and action latents."
+        ],
+        [
+          "评测：在 LIBERO-Plus 上总体成功率为 79.6%，光照变化条件下为 84.6%；与 DreamZero 的同动作时域对比显示训练与推理成本降低。",
+          "Evaluation: 79.6% overall success and 84.6% under lighting changes on LIBERO-Plus; comparisons with DreamZero at the same action horizon show lower training and inference costs."
+        ]
+      ],
+      "accepted": false
+    },
+    {
       "venue": "CVPR",
       "status": [
         "在投 · 共同一作",
@@ -154,32 +218,42 @@ const profileData = {
         "投稿中",
         "Submitted"
       ],
-      "title": "DepState-JEPA: Depth-Grounded Predictive State Representations for Visual Perception and Embodied Manipulation",
+      "title": "DepState-JEPA: Learning Depth-Grounded State Representation for Visual Perception and Manipulation",
       "authors": "Xiujian Liang, Liuyuan Na, Zehao Du, Jiacheng Xu, Weixi Song, Mingyang Sun, Xingjun Ma, Cewu Lu, Jianhua Sun",
-      "links": [],
+      "links": [
+        [
+          "Paper",
+          "https://arxiv.org/pdf/2610.29246"
+        ]
+      ],
       "id": "depstate-jepa",
-      "image": null,
+      "image": "assets/depstate-jepa.png",
       "abstract": [
-        "DepState-JEPA 研究以深度信息为基础的预测状态表示，面向视觉感知与具身操作任务。",
-        "DepState-JEPA studies depth-grounded predictive state representations for visual perception and embodied manipulation."
+        "DepState-JEPA 将互补的 RGB 与深度观测映射到度量三维空间，在共享潜在状态 DepState 中连接空间理解与动作条件预测，并保留模态私有特征用于解码，支持视觉感知、未来状态预测与机器人操作。",
+        "DepState-JEPA grounds complementary RGB and depth observations in metric 3D space. Its shared latent state, DepState, connects spatial understanding with action-conditioned prediction, while modality-private features support decoding for visual perception, future-state forecasting, and robot manipulation."
       ],
       "points": [],
       "accepted": false
     },
     {
-      "venue": "ICLR 2027",
+      "venue": "CVPR",
       "status": [
-        "投稿中",
+        "在投",
         "Submitted"
       ],
       "title": "World-as-Prompt: Rewriting Robot Observations for Robust Policy Execution",
-      "authors": "Jianjie Fang, Ziyou Wang, Yichun Zheng, Zhaolu Wang, Rongze Tang, Jiacheng Xu, Xvyuan Liu, Chen Gao, Wei Wu, Xinlei Chen, Yong Li",
-      "links": [],
+      "authors": "Jianjie Fang*, Ziyou Wang*, Yichun Zheng*, Zhaolu Wang, Rongze Tang, Jiacheng Xu, Xvyuan Liu, Chen Gao, Wei Wu, Xinlei Chen, Yong Li",
+      "links": [
+        [
+          "Paper",
+          "https://arxiv.org/pdf/2612.03472v3"
+        ]
+      ],
       "id": "world-as-prompt",
-      "image": null,
+      "image": "assets/world-as-prompt.png",
       "abstract": [
-        "World-as-Prompt 研究通过重写机器人观测，支持更稳健的策略执行。",
-        "World-as-Prompt studies rewriting robot observations to support robust policy execution."
+        "World-as-Prompt 用参考图像、结构化外观描述和当前视角深度，将机器人观测重写为冻结策略熟悉的视觉环境。通过适配观测而非更新策略，支持已有 VLA 与 WAM 在新光照、颜色、噪声和纹理条件下执行任务。",
+        "World-as-Prompt uses a reference image, a structured appearance description, and current-view depth to translate robot observations into the visual domain expected by a frozen policy. This observation interface supports existing VLAs and WAMs under changes in lighting, color, noise, and texture without policy updates."
       ],
       "points": [],
       "accepted": false
@@ -339,6 +413,28 @@ const profileData = {
     ]
   ],
   "honors": [
+    [
+      "2026.11",
+      [
+        "山东大学校长奖学金",
+        "Shandong University President’s Scholarship"
+      ],
+      [
+        "本科生最高奖",
+        "Highest undergraduate award"
+      ]
+    ],
+    [
+      "2026.12",
+      [
+        "国家奖学金",
+        "National Scholarship"
+      ],
+      [
+        "2025–2026 学年",
+        "Academic year 2025–2026"
+      ]
+    ],
     [
       "2025.12",
       [
