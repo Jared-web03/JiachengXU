@@ -462,47 +462,47 @@ const profileData = {
       ]
     ],
     [
-      "2025.10",
+      "2026.10",
       [
-        "山东大学学业一等奖学金 × 2",
-        "Shandong University Academic First-Class Scholarship × 2"
+        "山东大学学业一等奖学金 × 3",
+        "Shandong University Academic First-Class Scholarship × 3"
       ],
       [
-        "前 3% · 大一、大二",
-        "Top 3% · First and second undergraduate years"
+        "前 3% · 连续三年",
+        "Top 3% · Three consecutive years"
       ]
     ],
     [
-      "2025.10",
+      "2026.10",
       [
-        "山东大学三好学生 × 2",
-        "Shandong University Merit Student × 2"
+        "山东大学三好学生 × 3",
+        "Shandong University Merit Student × 3"
       ],
       [
-        "大一、大二",
-        "First and second undergraduate years"
+        "连续三年",
+        "Three consecutive years"
       ]
     ],
     [
-      "2025.10",
+      "2026.10",
       [
-        "山东大学特长奖学金 × 2",
-        "Shandong University Specialty Scholarship × 2"
+        "山东大学特长奖学金 × 3",
+        "Shandong University Specialty Scholarship × 3"
       ],
       [
-        "大一、大二",
-        "First and second undergraduate years"
+        "连续三年",
+        "Three consecutive years"
       ]
     ],
     [
-      "2025.10",
+      "2026.10",
       [
-        "优秀共青团员 × 2",
-        "Outstanding Communist Youth League Member × 2"
+        "优秀共青团员 × 3",
+        "Outstanding Communist Youth League Member × 3"
       ],
       [
-        "大一、大二",
-        "First and second undergraduate years"
+        "连续三年",
+        "Three consecutive years"
       ]
     ],
     [
